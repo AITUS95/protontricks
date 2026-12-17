@@ -4,9 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [1.15.2] - 2026-11-28
+### Fixed
+ - Fix crash due to Protontricks not properly parsing variable-length fields in appinfo V42 ('2A') files
+
+## [1.15.1] - 2026-11-21
 ### Fixed
  - Fix crash caused by appmanifest files with an empty or invalid `LastUpdated` value
+ - Fix crash when parsing appinfo V42 ('2A') in new Steam client version
 
 ## [1.15.0] - 2026-10-04
 ### Added
@@ -76,11 +81,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
  - `protontricks` will now launch GUI if no arguments were provided
 
 ### Fixed
- - Fix crash when parsing appinfo.vdf V29 in new Steam client version
+ - Fix crash when parsing appinfo.vdf V41 (`29`) in new Steam client version
  - Fix Protontricks crash when `config.vdf` contains invalid Unicode characters
 
 > [!IMPORTANT]
-> This release bundles a patched version of `vdf` in case the system Python package doesn't have the required `appinfo.vdf` V29 support.
+> This release bundles a patched version of `vdf` in case the system Python package doesn't have the required `appinfo.vdf` V41 (`29`) support.
 > If you're a package maintainer, you will probably want to remove the corresponding
 > commit if the distro you're using already ships a version of `vdf` with the
 > required support.
@@ -131,7 +136,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [1.10.1]- 2022-12-10
 ### Fixed
  - Fix crash when unknown XDG Flatpak filesystem permissions are enabled
- - Fix crash when parsing appinfo.vdf V28 version introduced in Steam beta
+ - Fix crash when parsing appinfo.vdf V40 (`28`) version introduced in Steam beta
 
 ## [1.10.0] - 2022-11-27
 ### Added
@@ -365,7 +370,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Added
  - The last release of Protontricks maintained by [@Sirmentio](https://github.com/Sirmentio).
 
-[Unreleased]: https://github.com/Matoking/protontricks/compare/1.15.0...HEAD
+[Unreleased]: https://github.com/Matoking/protontricks/compare/1.15.2...HEAD
+[1.15.2]: https://github.com/Matoking/protontricks/compare/1.15.1...1.15.2
+[1.15.1]: https://github.com/Matoking/protontricks/compare/1.15.0...1.15.1
 [1.15.0]: https://github.com/Matoking/protontricks/compare/1.14.1...1.15.0
 [1.14.1]: https://github.com/Matoking/protontricks/compare/1.14.0...1.14.1
 [1.14.0]: https://github.com/Matoking/protontricks/compare/1.13.1...1.14.0

@@ -1635,23 +1635,48 @@ class TestGetWindowsShortcuts:
         )
 
 
-def test_parse_appinfo_v29():
+def test_parse_appinfo_v41():
     """
-    Test parsing an appinfo.vdf V29 file and retrieving the app sections
+    Test parsing an appinfo.vdf V41 file and retrieving the app sections
     correctly.
 
-    Creating proper appinfo.vdf V29 files on demand for test fixtures
+    Creating proper appinfo.vdf V41 files on demand for test fixtures
     involves plenty of work and is probably a rare use case for the library
     to support, so just use a hardcoded test file for the time being.
     """
     app_sections = list(
-        iter_appinfo_sections(Path("./tests/data/appinfo_v29.vdf").resolve())
+        iter_appinfo_sections(Path("./tests/data/appinfo_v41.vdf").resolve())
     )
 
     assert len(app_sections) == 2
 
     assert app_sections[0]["appinfo"]["appid"] == 5
     assert app_sections[1]["appinfo"]["appid"] == 10
+
+
+def test_parse_appinfo_v42():
+    """
+    Test parsing a directory with multiple appinfo V42 files and
+    retrieving the app sections correctly.
+
+    The VDF library used by Protontricks does not support serializing
+    binary VDF using key tables, so use two test files as test data.
+    """
+    # Test file set contains two simple appinfo.vdf files:
+    # 'appinfo_00.vdf' containing apps with IDs 5 and 10
+    # 'appinfo_01.vdf' containing apps with IDs 15 and 20
+    app_sections = list(
+        iter_appinfo_sections(Path("./tests/data/appinfo_v42").resolve())
+    )
+
+    app_sections = sorted(
+        app_sections, key=lambda app_section: app_section["appinfo"]["appid"]
+    )
+
+    assert len(app_sections) == 4
+
+    for i in range(0, 4):
+        assert app_sections[i]["appinfo"]["appid"] == (i+1)*5
 
 
 def test_get_steamapps_subdirs(steam_dir, steam_library_factory):
